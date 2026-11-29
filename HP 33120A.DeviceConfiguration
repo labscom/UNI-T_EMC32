@@ -1,0 +1,54 @@
+[FileInfo]
+Author=Vlad.V
+Version=1.00
+MeasClass=0
+Start=0.0
+Stop=0.0
+Description=HP 33120A
+
+;GPIB strings can have leading characters:
+;	$    this command string has to be synchronized
+;	&    this command string is a query: a GPIB "read (binary) string" must follow
+;	@n@  wait n milliseconds after this command
+
+[General]
+;Indicates that this file is for GenericGenerator Driver
+Driver=GenericGenerator
+DeviceVersion=16.11.001
+Miscellaneous=HP 33120A
+
+[GpibSettings]
+;1=CR 2=NL 3=CR+NL
+EOITermination=NL
+GpibTimeout=100
+SyncTimeout=100
+SyncActive=1
+
+[Initialize]
+;fix mode
+Mode=1
+Count=1
+GpibLine1=*RST;*CLS
+
+[Frequency]
+;fix mode
+Mode=3
+Unit=Hz
+Range=1e-4; 15e6; 1e-6
+Default=1e3
+GpibLine=FREQ %f
+
+[Level]
+;fix mode
+Mode=3
+Unit=dBm
+Range=-22.04; 23.97; 0.01
+Default=-20.0
+GpibLine=VOLT:UNIT DBM; VOLT %f
+
+[SwitchLevel]
+;fix mode
+;Lines: "ON" and "OFF"
+Mode=1
+Line1=ON
+GpibLine1=OUTP ON
