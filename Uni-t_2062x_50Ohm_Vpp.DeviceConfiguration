@@ -13,7 +13,7 @@ Description=UNI-T UTG2062X CH1, 50 ohm, Vpp
 
 [General]
 Driver=GenericGenerator
-DeviceVersion=2.2
+DeviceVersion=30.11 rev.857
 Miscellaneous=UTG2062X CH1; SCPI over LAN/USB; 50 ohm Vpp
 
 [GpibSettings]
@@ -29,7 +29,8 @@ Mode=1
 Count=3
 GpibLine1=@1000@*RST
 GpibLine2=:CHANnel1:OUTPut OFF
-GpibLine3=:CHANnel1:LOAD 50;:CHANnel1:AMPLitude:UNIT VPP
+;GpibLine3=:CHANnel1:LOAD 50;:CHANnel1:AMPLitude:UNIT VPP
+GpibLine3=:CHANnel1:AMPLitude:UNIT VPP
 
 [Frequency]
 Mode=3
@@ -43,8 +44,8 @@ Mode=3
 Unit=V
 Detector=Peak
 Range=0.001; 5; 0.001
-Default=0.1
-GpibLine=:CHANnel1:BASE:AMPLitude %f
+Default=0.002
+GpibLine=:CHANnel1:LOAD 50;:CHANnel1:BASE:AMPLitude %f
 
 [SwitchLevel]
 Mode=1

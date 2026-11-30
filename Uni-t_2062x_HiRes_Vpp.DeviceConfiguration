@@ -1,0 +1,56 @@
+; UNI-T UTG2062X Channel 1
+; EMC32 GenericGenerator configuration for a high-resistance system.
+; Level is specified in Vpp: Unit=V and Detector=Peak are the EMC32
+; GenericGenerator convention, while the instrument is set to VPP explicitly.
+
+[FileInfo]
+Author=UNI-T
+Version=2.00
+MeasClass=0
+Start=0.0
+Stop=0.0
+Description=UNI-T UTG2062X CH1, high resistance, Vpp
+
+[General]
+Driver=GenericGenerator
+DeviceVersion=30.11 rev.959
+Miscellaneous=UTG2062X CH1; SCPI over LAN/USB; high resistance Vpp
+
+[GpibSettings]
+; SCPI messages are terminated by line feed.
+EOITermination=NL
+GpibTimeout=100
+SyncTimeout=100
+SyncActive=1
+
+[Initialize]
+; *RST restores factory settings and clears the error and communication queues.
+Mode=1
+Count=3
+GpibLine1=@1000@*RST
+GpibLine2=:CHANnel1:OUTPut OFF
+GpibLine3=:CHANnel1:LOAD 1000000;:CHANnel1:AMPLitude:UNIT VPP
+;GpibLine3=:CHANnel1:AMPLitude:UNIT VPP
+
+[Frequency]
+Mode=3
+Unit=Hz
+Range=1e-6; 60e6; 1e-6
+Default=1e3
+GpibLine=:CHANnel1:BASE:FREQuency %f
+
+[Level]
+Mode=3
+Unit=V
+Detector=Peak
+Range=0.002; 10; 0.002
+Default=0.02
+GpibLine=:CHANnel1:BASE:AMPLitude %f
+
+[SwitchLevel]
+Mode=1
+Count=2
+Line1=ON
+GpibLine1=:CHANnel1:OUTPut ON
+Line2=OFF
+GpibLine2=:CHANnel1:OUTPut OFF

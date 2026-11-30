@@ -1,0 +1,53 @@
+; UNI-T UTG2062X Channel 1
+; EMC32 GenericGenerator configuration for a 50 ohm system in dBm.
+
+[FileInfo]
+Author=UNI-T
+Version=2.00
+MeasClass=0
+Start=0.0
+Stop=0.0
+Description=UNI-T UTG2062X CH1, 50 ohm, dBm
+
+[General]
+Driver=GenericGenerator
+DeviceVersion=30.11 rev.954
+Miscellaneous=UTG2062X CH1; SCPI over LAN/USB; 50 ohm dBm
+
+[GpibSettings]
+; SCPI messages are terminated by line feed.
+EOITermination=NL
+GpibTimeout=100
+SyncTimeout=100
+SyncActive=1
+
+[Initialize]
+; *RST restores factory settings and clears the error and communication queues.
+Mode=1
+Count=2
+GpibLine1=@1000@*RST
+GpibLine2=:CHANnel1:OUTPut OFF
+;GpibLine3=:CHANnel1:LOAD 50;:CHANnel1:AMPLitude:UNIT DBM
+
+[Frequency]
+Mode=3
+Unit=Hz
+Range=1e-6; 60e6; 1e-6
+Default=1e3
+GpibLine=:CHANnel1:BASE:FREQuency %f
+
+[Level]
+Mode=3
+Unit=dBm
+; 1 mVpp to 5 Vpp into 50 ohm, valid over the complete 1 uHz to 60 MHz range.
+Range=-56.02; 17.96; 0.01
+Default=-50
+GpibLine=:CHANnel1:LOAD 50;:CHANnel1:AMPLitude:UNIT DBM;:CHANnel1:BASE:AMPLitude %f
+
+[SwitchLevel]
+Mode=1
+Count=2
+Line1=ON
+GpibLine1=:CHANnel1:OUTPut ON
+Line2=OFF
+GpibLine2=:CHANnel1:OUTPut OFF
